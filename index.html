@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🚀 SkillShot — Your Career Journey</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ══════════════ VARIABLES & RESET ══════════════ */
+:root{
+  --bg:#0f0c29; --card:#ffffff0d; --border:#ffffff1a;
+  --text:#fff; --muted:rgba(255,255,255,.55);
+  --pink:#ff6b9d; --purple:#a855f7; --blue:#3b82f6;
+  --cyan:#06b6d4; --green:#22c55e; --yellow:#f59e0b;
+  --orange:#f97316; --red:#ef4444;
+  --sw:240px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+
+/* ── ANIMATED BG ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 20% 20%,rgba(168,85,247,.22) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 80%,rgba(59,130,246,.22) 0%,transparent 60%),
+             radial-gradient(ellipse at 50% 50%,rgba(6,182,212,.08)  0%,transparent 70%);
+  animation:bgP 8s ease-in-out infinite alternate;
+  pointer-events:none;z-index:0;
+}
+@keyframes bgP{0%{opacity:.6}100%{opacity:1}}
+
+/* ── PARTICLES ── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:.12}
+@keyframes floatUp{
+  0%  {transform:translateY(100vh) rotate(0deg);opacity:0}
+  10% {opacity:.12}
+  90% {opacity:.12}
+  100%{transform:translateY(-120px) rotate(720deg);opacity:0}
+}
+
+/* ── SCROLL PROGRESS ── */
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,#ff6b9d,#a855f7,#3b82f6,#06b6d4);transition:width .15s}
+
+/* ══════════════ APP SHELL ══════════════ */
+.app{display:flex;min-height:100vh;position:relative;z-index:1}
+
+/* ══════════════ SIDEBAR ══════════════ */
+.sidebar{
+  width:var(--sw);
+  background:rgba(255,255,255,.04);
+  border-right:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;
+  position:fixed;left:0;top:0;bottom:0;z-index:100;
+  padding:1.4rem 1rem;transition:transform .3s;overflow-y:auto;
+}
+.sb-logo{font-size:1.5rem;font-weight:900;margin-bottom:.2rem;
+  background:linear-gradient(90deg,#ff6b9d,#a855f7,#3b82f6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sb-logo span{font-size:.65rem;color:var(--muted);display:block;font-weight:400;-webkit-text-fill-color:rgba(255,255,255,.55)}
+
+.sb-user{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.9rem .8rem;margin:1rem 0;
+  background:rgba(255,255,255,.06);border-radius:14px;border:1px solid var(--border);
+}
+.sb-avatar{font-size:1.8rem}
+.sb-name{font-size:.82rem;font-weight:700;line-height:1.2}
+.sb-lvl{font-size:.65rem;color:var(--muted)}
+.xp-pill{margin-left:auto;background:linear-gradient(135deg,#f59e0b,#f97316);
+  border-radius:8px;padding:.15rem .45rem;font-size:.65rem;font-weight:800;color:#fff;white-space:nowrap}
+
+.sb-section{font-size:.6rem;font-weight:700;letter-spacing:2px;
+  color:var(--muted);padding:.6rem .8rem .2rem;text-transform:uppercase}
+
+.nav-item{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.65rem .8rem;border-radius:12px;cursor:pointer;
+  transition:all .2s;color:var(--muted);font-size:.85rem;font-weight:500;
+  border:none;background:transparent;width:100%;text-align:left;margin-bottom:.15rem;
+}
+.nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-item.active{background:linear-gradient(135deg,rgba(168,85,247,.28),rgba(59,130,246,.28));
+  color:#fff;border:1px solid rgba(168,85,247,.28)}
+.n-icon{font-size:1.05rem;width:22px;text-align:center}
+.n-badge{margin-left:auto;background:var(--purple);color:#fff;
+  font-size:.58rem;font-weight:800;padding:.1rem .38rem;border-radius:50px}
+
+.sb-bottom{margin-top:auto;padding-top:1rem}
+.signout-btn{
+  display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:12px;
+  cursor:pointer;color:rgba(239,68,68,.7);font-size:.82rem;font-weight:500;
+  border:none;background:transparent;width:100%;transition:all .2s;
+}
+.signout-btn:hover{background:rgba(239,68,68,.1);color:#ef4444}
+
+/* ══════════════ MAIN ══════════════ */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* ── TOP BAR ── */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:1rem;
+  padding:.9rem 2rem;
+  backdrop-filter:blur(20px);
+  background:rgba(15,12,41,.75);
+  border-bottom:1px solid var(--border);
+}
+.topbar-title{font-size:1.1rem;font-weight:700;flex:1}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  border-radius:50px;padding:.45rem 1rem;
+  font-size:.82rem;color:var(--muted);min-width:180px;cursor:pointer;
+}
+.icon-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.95rem;transition:all .2s;flex-shrink:0;
+}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+.hamburger{display:none;background:transparent;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+
+/* ── CONTENT AREA ── */
+.content{padding:1.8rem 2rem;flex:1}
+.view{display:none}
+.view.active{display:block}
+
+/* ══════════════ SECTION TITLE ══════════════ */
+.sec-title{margin-bottom:2rem}
+.sec-title h2{font-size:1.7rem;font-weight:800}
+.sec-title p{color:var(--muted);font-size:.88rem;margin-top:.3rem}
+
+/* ══════════════ DASHBOARD ══════════════ */
+.dash-greet{
+  background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(59,130,246,.15));
+  border:1px solid rgba(168,85,247,.22);border-radius:24px;
+  padding:1.6rem 2rem;margin-bottom:1.4rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.dg-left h2{font-size:1.5rem;font-weight:800}
+.dg-left h2 span{background:linear-gradient(90deg,#ff6b9d,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.dg-left p{color:var(--muted);margin-top:.3rem;font-size:.85rem}
+.dg-right{display:flex;gap:1rem}
+.mini-badge{
+  border-radius:16px;padding:.9rem 1.3rem;text-align:center;min-width:100px;
+}
+.mb-num{font-size:1.6rem;font-weight:900}
+.mb-lbl{font-size:.65rem;font-weight:600;opacity:.85}
+
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:1.4rem}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:1.1rem 1.3rem;transition:transform .2s;
+}
+.stat-card:hover{transform:translateY(-4px)}
+.sc-icon{font-size:1.6rem;margin-bottom:.4rem}
+.sc-val{font-size:1.5rem;font-weight:800}
+.sc-lbl{font-size:.72rem;color:var(--muted)}
+
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:1.4rem}
+
+/* progress ring card */
+.prog-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.4rem}
+.prog-card h3{font-size:.95rem;font-weight:700;margin-bottom:1rem}
+.ring-row{display:flex;align-items:center;gap:1.4rem}
+.ring-wrap{position:relative;width:96px;height:96px;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.r-bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:8}
+.r-fill{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.r-pct{font-size:1.2rem;font-weight:900}
+.r-sub{font-size:.58rem;color:var(--muted)}
+.ms-list{flex:1}
+.ms-item{display:flex;align-items:center;gap:.6rem;padding:.42rem 0;
+  border-bottom:1px solid rgba(255,255,255,.05);font-size:.78rem}
+.ms-item:last-child{border:none}
+.ms-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ms-dot.done{background:var(--green)}
+.ms-dot.next{background:var(--yellow);animation:blink 1.5s infinite}
+.ms-dot.lock{background:rgba(255,255,255,.18)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.ms-lbl{flex:1}
+.ms-lbl.done{color:var(--muted);text-decoration:line-through}
+.ms-xp{font-size:.67rem;font-weight:700;color:var(--yellow)}
+
+/* readiness card */
+.ready-card{
+  background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(6,182,212,.1));
+  border:1px solid rgba(34,197,94,.2);border-radius:22px;padding:1.4rem;
+}
+.ready-card h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem}
+.r-bars{margin:1rem 0}
+.rbl{display:flex;justify-content:space-between;font-size:.74rem;margin-bottom:.35rem}
+.rb{height:9px;background:rgba(255,255,255,.1);border-radius:50px;overflow:hidden;margin-bottom:.8rem}
+.rbf{height:100%;border-radius:50px;transition:width 1.6s ease}
+.ready-tip{font-size:.74rem;color:var(--muted);line-height:1.6}
+
+/* upcoming */
+.up-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.4rem}
+.up-card h3{font-size:.95rem;font-weight:700;margin-bottom:1rem}
+.up-item{
+  display:flex;align-items:center;gap:.9rem;
+  padding:.65rem;border-radius:12px;background:rgba(255,255,255,.04);
+  margin-bottom:.5rem;transition:background .2s;cursor:pointer;
+}
+.up-item:hover{background:rgba(255,255,255,.08)}
+.u-ico{font-size:1.3rem;width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.u-t{font-size:.82rem;font-weight:600}
+.u-d{font-size:.7rem;color:var(--muted)}
+.u-xp{margin-left:auto;font-size:.7rem;font-weight:700;color:var(--yellow)}
+
+/* ══════════════ JOURNEY ══════════════ */
+.j-header{
+  background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(59,130,246,.18));
+  border:1px solid rgba(168,85,247,.28);border-radius:22px;
+  padding:1.4rem 1.8rem;margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.j-header h2{font-size:1.2rem;font-weight:800}
+.j-header p{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.j-pct .p-num{font-size:2.2rem;font-weight:900;
+  background:linear-gradient(135deg,#a855f7,#3b82f6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.j-pct .p-lbl{font-size:.65rem;color:var(--muted)}
+
+.path-tabs{display:flex;gap:.6rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.path-tab{
+  padding:.45rem 1.1rem;border-radius:50px;border:2px solid var(--border);
+  background:transparent;color:var(--muted);cursor:pointer;
+  font-family:inherit;font-size:.8rem;font-weight:600;transition:all .22s;
+}
+.path-tab:hover{border-color:rgba(168,85,247,.5);color:#fff}
+.path-tab.active{background:linear-gradient(135deg,#a855f7,#3b82f6);border-color:transparent;color:#fff}
+
+.timeline{max-width:820px;margin:0 auto;position:relative}
+.timeline::before{
+  content:'';position:absolute;left:30px;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,#a855f7,#3b82f6,#06b6d4,#22c55e,#f59e0b,#f97316,#ef4444,#ff6b9d);
+  border-radius:999px;
+}
+
+.t-stage{display:flex;gap:1.3rem;margin-bottom:1.4rem;animation:slideIn .45s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+
+.t-dot{
+  width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;position:relative;z-index:2;
+  cursor:pointer;transition:transform .2s,box-shadow .2s;
+  border:3px solid transparent;
+}
+.t-dot:hover{transform:scale(1.1)}
+.t-dot.done  {border-color:var(--green)}
+.t-dot.active{border-color:var(--yellow);animation:dotPulse 2s infinite}
+.t-dot.locked{opacity:.35;cursor:default}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.4)}50%{box-shadow:0 0 0 12px rgba(245,158,11,0)}}
+
+.t-card{
+  flex:1;background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:1.1rem 1.3rem;cursor:pointer;transition:all .3s;
+}
+.t-card:hover:not(.lk){transform:translateY(-3px);border-color:rgba(255,255,255,.2);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+.t-card.dn {border-color:rgba(34,197,94,.22);background:rgba(34,197,94,.05)}
+.t-card.ac {border-color:rgba(245,158,11,.28);background:rgba(245,158,11,.05)}
+.t-card.lk {opacity:.45;cursor:default}
+.t-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.t-num{font-size:.65rem;font-weight:700;color:var(--muted)}
+.t-status{font-size:.64rem;font-weight:700;padding:.18rem .55rem;border-radius:50px}
+.ts-dn{background:rgba(34,197,94,.18);color:var(--green)}
+.ts-ac{background:rgba(245,158,11,.18);color:var(--yellow)}
+.ts-nx{background:rgba(59,130,246,.18);color:var(--blue)}
+.ts-lk{background:rgba(255,255,255,.07);color:var(--muted)}
+.t-title{font-size:.98rem;font-weight:700;margin-bottom:.3rem}
+.t-desc{font-size:.78rem;color:var(--muted);line-height:1.6}
+.t-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.t-tag{padding:.18rem .55rem;border-radius:50px;font-size:.64rem;font-weight:600;background:rgba(255,255,255,.08)}
+
+.t-actions{margin-top:.9rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.yt-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.38rem .85rem;border-radius:50px;font-size:.72rem;font-weight:700;
+  background:#ff0000;color:#fff;border:none;cursor:pointer;
+  text-decoration:none;transition:opacity .2s;
+}
+.yt-btn:hover{opacity:.82}
+.done-btn{
+  padding:.38rem .85rem;border-radius:50px;font-size:.72rem;font-weight:700;
+  background:linear-gradient(135deg,#22c55e,#06b6d4);color:#fff;
+  border:none;cursor:pointer;transition:all .2s;
+}
+.done-btn:hover{transform:translateY(-2px)}
+.skip-btn{
+  padding:.38rem .85rem;border-radius:50px;font-size:.72rem;font-weight:700;
+  background:rgba(255,255,255,.09);color:var(--muted);
+  border:1px solid var(--border);cursor:pointer;
+}
+.res-wrap{margin-top:.9rem;border-top:1px solid var(--border);padding-top:.7rem;display:none}
+.res-wrap.open{display:block}
+.res-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.42rem .7rem;border-radius:10px;margin-bottom:.35rem;
+  background:rgba(255,255,255,.04);font-size:.76rem;
+}
+.ri-left .ri-name{font-weight:600}
+.ri-left .ri-ch{font-size:.67rem;color:var(--muted)}
+
+/* ══════════════ COURSES (preserved) ══════════════ */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:1.8rem}
+.filter-btn{
+  padding:.42rem 1.15rem;border-radius:50px;
+  border:2px solid rgba(255,255,255,.12);background:transparent;
+  color:var(--muted);cursor:pointer;font-family:inherit;font-size:.8rem;font-weight:600;transition:all .24s;
+}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,#a855f7,#3b82f6);border-color:transparent;color:#fff}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem}
+.course-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:22px;padding:1.5rem;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;display:block;color:inherit;text-decoration:none;
+}
+.course-card::before{content:'';position:absolute;inset:0;background:var(--cg);opacity:0;transition:opacity .3s}
+.course-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.course-card:hover::before{opacity:.1}
+.cc-emoji{font-size:2.6rem;margin-bottom:.6rem;display:block}
+.cc-label{font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ca);margin-bottom:.3rem}
+.course-card h3{font-size:.96rem;font-weight:700;margin-bottom:.35rem}
+.course-card p{font-size:.77rem;color:var(--muted);line-height:1.6}
+.cc-channel{margin-top:.7rem;display:flex;align-items:center;gap:.4rem;font-size:.73rem;font-weight:600;color:var(--muted)}
+.yt-sm{background:#ff0000;color:#fff;padding:.12rem .45rem;border-radius:5px;font-size:.62rem;font-weight:800}
+.cc-btn{display:inline-flex;align-items:center;gap:.3rem;margin-top:.9rem;
+  padding:.4rem .9rem;border-radius:50px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);font-size:.72rem;font-weight:700;transition:background .24s}
+.cc-btn:hover{background:rgba(255,255,255,.18)}
+
+/* ══════════════ ACHIEVEMENTS ══════════════ */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.1rem}
+.ach-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:1.4rem;text-align:center;transition:transform .3s;
+}
+.ach-card:hover{transform:translateY(-5px)}
+.ach-card.lock{opacity:.38;filter:grayscale(1)}
+.ach-em{font-size:2.4rem;margin-bottom:.5rem}
+.ach-name{font-size:.82rem;font-weight:700;margin-bottom:.25rem}
+.ach-desc{font-size:.7rem;color:var(--muted)}
+.ach-xp{margin-top:.5rem;font-size:.7rem;font-weight:700;color:var(--yellow)}
+
+/* ══════════════ PROFILE ══════════════ */
+.profile-wrap{max-width:620px}
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:2rem;margin-bottom:1.4rem}
+.p-avatar-row{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.6rem}
+.p-av{font-size:3.5rem;background:rgba(255,255,255,.08);border-radius:50%;width:70px;height:70px;display:flex;align-items:center;justify-content:center}
+.p-av-name{font-size:1.1rem;font-weight:800}
+.p-av-sub{font-size:.78rem;color:var(--muted)}
+.p-field{margin-bottom:1.1rem}
+.p-field label{font-size:.72rem;font-weight:700;color:var(--muted);display:block;margin-bottom:.4rem}
+.p-field input,.p-field select{
+  width:100%;padding:.65rem 1rem;border-radius:12px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);
+  color:#fff;font-family:inherit;font-size:.88rem;
+}
+.p-field select option{background:#1a1040}
+.save-btn{
+  padding:.7rem 1.8rem;border-radius:50px;border:none;
+  background:linear-gradient(135deg,#a855f7,#3b82f6);
+  color:#fff;font-family:inherit;font-size:.88rem;font-weight:700;
+  cursor:pointer;transition:transform .2s;
+}
+.save-btn:hover{transform:translateY(-2px)}
+.reset-btn{
+  padding:.7rem 1.8rem;border-radius:50px;border:2px solid rgba(239,68,68,.3);
+  background:transparent;color:rgba(239,68,68,.8);font-family:inherit;
+  font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s;margin-left:.7rem;
+}
+.reset-btn:hover{background:rgba(239,68,68,.1);border-color:#ef4444;color:#ef4444}
+
+/* ══════════════ ONBOARDING ══════════════ */
+.ob-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;
+}
+.ob-box{
+  background:#140e30;border:1px solid rgba(168,85,247,.3);
+  border-radius:28px;padding:2.8rem 2.4rem;
+  max-width:570px;width:93%;text-align:center;
+  animation:popIn .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.ob-step{display:none}
+.ob-step.active{display:block}
+.ob-emoji{font-size:3.8rem;margin-bottom:.9rem}
+.ob-title{font-size:1.5rem;font-weight:800;margin-bottom:.4rem}
+.ob-sub{color:var(--muted);font-size:.87rem;margin-bottom:1.8rem;line-height:1.65}
+.ob-input{
+  width:100%;padding:.85rem 1.1rem;border-radius:14px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);
+  color:#fff;font-family:inherit;font-size:.95rem;margin-bottom:1.4rem;text-align:center;
+}
+.ob-input::placeholder{color:rgba(255,255,255,.28)}
+.lv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1.4rem}
+.lv-btn{
+  padding:.85rem .6rem;border-radius:14px;border:2px solid var(--border);
+  background:rgba(255,255,255,.04);cursor:pointer;transition:all .2s;
+  color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;text-align:center;
+}
+.lv-btn:hover{border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.1)}
+.lv-btn.sel{border-color:#a855f7;background:rgba(168,85,247,.2)}
+.int-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:1.4rem}
+.int-btn{
+  padding:.7rem .6rem;border-radius:12px;border:2px solid var(--border);
+  background:rgba(255,255,255,.04);cursor:pointer;transition:all .2s;
+  color:#fff;font-family:inherit;font-size:.78rem;font-weight:600;
+  text-align:left;display:flex;align-items:center;gap:.5rem;
+}
+.int-btn:hover{border-color:rgba(59,130,246,.5)}
+.int-btn.sel{border-color:#3b82f6;background:rgba(59,130,246,.15)}
+.ob-next{
+  width:100%;padding:.9rem;border-radius:14px;border:none;
+  background:linear-gradient(135deg,#a855f7,#3b82f6);
+  color:#fff;font-family:inherit;font-size:.95rem;font-weight:700;
+  cursor:pointer;transition:transform .2s,opacity .2s;
+}
+.ob-next:hover{transform:translateY(-2px)}
+.ob-next:disabled{opacity:.38;cursor:default;transform:none}
+.ob-dots{display:flex;justify-content:center;gap:.4rem;margin-bottom:1.8rem}
+.ob-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);transition:all .28s}
+.ob-dot.active{background:#a855f7;transform:scale(1.4)}
+.ob-skip{margin-top:.9rem;font-size:.75rem;color:var(--muted);cursor:pointer;text-decoration:underline;display:inline-block}
+.ob-skip:hover{color:#fff}
+
+/* ══════════════ COURSE MODAL ══════════════ */
+.cm-overlay{display:none;position:fixed;inset:0;z-index:800;
+  background:rgba(0,0,0,.72);backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.cm-overlay.show{display:flex}
+.cm-box{background:#1a1040;border:1px solid rgba(255,255,255,.14);
+  border-radius:26px;padding:2.4rem;max-width:460px;width:90%;text-align:center;
+  animation:popIn .38s cubic-bezier(.34,1.56,.64,1)}
+.cm-em{font-size:3.8rem}
+.cm-box h3{font-size:1.3rem;font-weight:800;margin:.7rem 0 .4rem}
+.cm-box p{color:var(--muted);margin-bottom:1.4rem;font-size:.85rem}
+.cm-btns{display:flex;gap:.9rem;justify-content:center}
+.btn-pri{padding:.65rem 1.6rem;border-radius:50px;background:linear-gradient(135deg,#a855f7,#3b82f6);
+  color:#fff;border:none;cursor:pointer;font-family:inherit;font-size:.86rem;font-weight:700}
+.btn-out{padding:.65rem 1.6rem;border-radius:50px;background:transparent;
+  border:2px solid rgba(255,255,255,.22);color:#fff;cursor:pointer;font-family:inherit;font-size:.86rem;font-weight:700}
+
+/* ══════════════ TOAST ══════════════ */
+.toast{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:9998;
+  background:linear-gradient(135deg,#22c55e,#06b6d4);
+  color:#fff;padding:.85rem 1.4rem;border-radius:14px;
+  font-size:.84rem;font-weight:700;display:flex;align-items:center;gap:.5rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transform:translateX(160%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show{transform:translateX(0)}
+
+/* ══════════════ FREELANCE / INTERNSHIP PATH ══════════════ */
+.path-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem;margin-top:1.5rem}
+.path-card{
+  background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.5rem;
+  transition:transform .3s,box-shadow .3s;
+}
+.path-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.pc-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.pc-icon{font-size:2rem}
+.pc-title{font-size:1rem;font-weight:800}
+.pc-badge{margin-left:auto;font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:50px}
+.pc-steps li{font-size:.8rem;color:var(--muted);padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05);list-style:none;display:flex;align-items:center;gap:.5rem}
+.pc-steps li::before{content:'→';color:var(--purple);font-weight:700}
+.pc-cta{margin-top:1rem;padding:.5rem 1.1rem;border-radius:50px;border:none;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;color:#fff;transition:opacity .2s}
+.pc-cta:hover{opacity:.82}
+
+/* ══════════════ STATS SECTION ══════════════ */
+.stats-sec{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6rem;max-width:900px;margin:0 auto}
+.st-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.8rem 2.5rem;text-align:center;transition:transform .3s}
+.st-box:hover{transform:scale(1.04)}
+.st-box .sn{font-size:2.5rem;font-weight:900}
+.st-box .sl{color:var(--muted);font-size:.85rem}
+
+/* ══════════════ FOOTER ══════════════ */
+footer{position:relative;z-index:1;text-align:center;padding:2.5rem 2rem;
+  border-top:1px solid var(--border);color:var(--muted);font-size:.84rem;margin-left:var(--sw)}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media(max-width:900px){
+  .dash-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  :root{--sw:0px}
+  .sidebar{transform:translateX(-100%);width:240px;z-index:200}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .hamburger{display:block}
+  .content{padding:1rem 1rem}
+  footer{margin-left:0}
+  .int-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .lv-grid{grid-template-columns:1fr}
+  .ob-box{padding:2rem 1.3rem}
+  .dg-right{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="prog-bar"></div>
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- ══════════════ ONBOARDING ══════════════ -->
+<div class="ob-overlay" id="obOverlay">
+  <div class="ob-box">
+    <div class="ob-dots">
+      <div class="ob-dot active" id="d0"></div>
+      <div class="ob-dot" id="d1"></div>
+      <div class="ob-dot" id="d2"></div>
+      <div class="ob-dot" id="d3"></div>
+    </div>
+
+    <!-- Step 0: Name -->
+    <div class="ob-step active" id="obs0">
+      <div class="ob-emoji">🚀</div>
+      <div class="ob-title">Welcome to <span style="background:linear-gradient(90deg,#ff6b9d,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">SkillShot!</span></div>
+      <div class="ob-sub">Your personalised career roadmap from student to job-ready professional. Let's set up your profile in 60 seconds!</div>
+      <input class="ob-input" id="obName" placeholder="✏️  Enter your name..." maxlength="40"/>
+      <button class="ob-next" id="btn0" onclick="obNext(0)" disabled>Continue →</button>
+    </div>
+
+    <!-- Step 1: Education Level -->
+    <div class="ob-step" id="obs1">
+      <div class="ob-emoji">🎓</div>
+      <div class="ob-title">Your Current Level</div>
+      <div class="ob-sub">Select your current education stage — we'll personalise your roadmap and skip stages you've already completed.</div>
+      <div class="lv-grid" id="lvGrid">
+        <button class="lv-btn" onclick="selLevel(this,0)">🏫 11th Standard</button>
+        <button class="lv-btn" onclick="selLevel(this,1)">📚 12th Standard</button>
+        <button class="lv-btn" onclick="selLevel(this,2)">🎓 Diploma</button>
+        <button class="lv-btn" onclick="selLevel(this,3)">🎓 Degree – 1st Year</button>
+        <button class="lv-btn" onclick="selLevel(this,4)">🎓 Degree – 2nd Year</button>
+        <button class="lv-btn" onclick="selLevel(this,5)">🎓 Degree – 3rd Year</button>
+        <button class="lv-btn" onclick="selLevel(this,6)">🎓 Degree – Final Year</button>
+        <button class="lv-btn" onclick="selLevel(this,7)">👨‍🎓 Graduate</button>
+      </div>
+      <button class="ob-next" id="btn1" onclick="obNext(1)" disabled>Continue →</button>
+    </div>
+
+    <!-- Step 2: Stream -->
+    <div class="ob-step" id="obs2">
+      <div class="ob-emoji">📐</div>
+      <div class="ob-title">Your Stream / Field</div>
+      <div class="ob-sub">What's your academic stream or specialisation? This helps us tailor resources for you.</div>
+      <div class="lv-grid" id="streamGrid">
+        <button class="lv-btn" onclick="selStream(this,'Science / Engineering')">🔬 Science / Engineering</button>
+        <button class="lv-btn" onclick="selStream(this,'Commerce / Business')">💼 Commerce / Business</button>
+        <button class="lv-btn" onclick="selStream(this,'Arts / Humanities')">🎨 Arts / Humanities</button>
+        <button class="lv-btn" onclick="selStream(this,'Computer Science / IT')">💻 Computer Science / IT</button>
+        <button class="lv-btn" onclick="selStream(this,'Design / Media')">📸 Design / Media</button>
+        <button class="lv-btn" onclick="selStream(this,'Other')">🌐 Other</button>
+      </div>
+      <button class="ob-next" id="btn2" onclick="obNext(2)" disabled>Continue →</button>
+    </div>
+
+    <!-- Step 3: Career Interest -->
+    <div class="ob-step" id="obs3">
+      <div class="ob-emoji">🎯</div>
+      <div class="ob-title">Your Career Goal</div>
+      <div class="ob-sub">Pick your primary interest — we'll recommend the best YouTube channels and resources for every stage of your journey!</div>
+      <div class="int-grid" id="intGrid">
+        <button class="int-btn" onclick="selInt(this,'coding')">💻 Coding</button>
+        <button class="int-btn" onclick="selInt(this,'videoEditing')">🎬 Video Editing</button>
+        <button class="int-btn" onclick="selInt(this,'gaming')">🎮 Gaming</button>
+        <button class="int-btn" onclick="selInt(this,'design')">🎨 Graphic Design</button>
+        <button class="int-btn" onclick="selInt(this,'ai')">🤖 AI & ML</button>
+        <button class="int-btn" onclick="selInt(this,'languages')">🗣️ Languages</button>
+        <button class="int-btn" onclick="selInt(this,'photography')">📸 Photography</button>
+        <button class="int-btn" onclick="selInt(this,'business')">💼 Business</button>
+        <button class="int-btn" onclick="selInt(this,'data')">📊 Data Analytics</button>
+        <button class="int-btn" onclick="selInt(this,'cyber')">🔐 Cybersecurity</button>
+      </div>
+      <button class="ob-next" id="btn3" onclick="finishOnboard()" disabled>🚀 Launch My Journey!</button>
+      <span class="ob-skip" onclick="finishOnboard()">Skip for now</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ APP SHELL ══════════════ -->
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-logo">SkillShot<span>🚀 Career Journey Platform</span></div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar">🎓</div>
+      <div>
+        <div class="sb-name" id="sbName">Student</div>
+        <div class="sb-lvl" id="sbLvl">Setting up...</div>
+      </div>
+      <div class="xp-pill" id="sbXp">0 XP</div>
+    </div>
+    <div class="sb-section">Learning</div>
+    <button class="nav-item active" onclick="goView('dashboard',this)"><span class="n-icon">🏠</span>Dashboard</button>
+    <button class="nav-item" onclick="goView('journey',this)"><span class="n-icon">🗺️</span>My Journey<span class="n-badge" id="stageBadge">0</span></button>
+    <button class="nav-item" onclick="goView('courses',this)"><span class="n-icon">📚</span>Courses</button>
+    <button class="nav-item" onclick="goView('achievements',this)"><span class="n-icon">🏆</span>Achievements</button>
+    <div class="sb-section">Account</div>
+    <button class="nav-item" onclick="goView('profile',this)"><span class="n-icon">👤</span>Profile</button>
+    <div class="sb-bottom">
+      <button class="signout-btn" onclick="resetAll()">🔄 Reset / Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topTitle">Dashboard</div>
+      <div class="search-box">🔍 Search courses...</div>
+      <div style="display:flex;gap:.6rem">
+        <div class="icon-btn">🔔</div>
+        <div class="icon-btn" id="streakIcon" title="Daily Streak">🔥</div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="view active" id="v-dashboard">
+        <!-- greeting -->
+        <div class="dash-greet">
+          <div class="dg-left">
+            <h2>Hello, <span id="greetName">Student</span>! 👋</h2>
+            <p id="greetSub">You're on your way to your dream career. Keep going!</p>
+          </div>
+          <div class="dg-right">
+            <div class="mini-badge" style="background:linear-gradient(135deg,#a855f7,#3b82f6)">
+              <div class="mb-num" id="dXp">0</div>
+              <div class="mb-lbl">Total XP</div>
+            </div>
+            <div class="mini-badge" style="background:linear-gradient(135deg,#f97316,#f59e0b)">
+              <div class="mb-num" id="dStreak">0</div>
+              <div class="mb-lbl">🔥 Day Streak</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- stats row -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="sc-icon">🎓</div>
+            <div class="sc-val" id="dLevel">-</div>
+            <div class="sc-lbl">Education Level</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">🎯</div>
+            <div class="sc-val" id="dGoal">-</div>
+            <div class="sc-lbl">Career Goal</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">✅</div>
+            <div class="sc-val" id="dDone">0</div>
+            <div class="sc-lbl">Milestones Done</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">📍</div>
+            <div class="sc-val" id="dCurrent">-</div>
+            <div class="sc-lbl">Current Stage</div>
+          </div>
+        </div>
+
+        <!-- Progress + Milestones -->
+        <div class="dash-grid">
+          <div class="prog-card">
+            <h3>🗺️ Journey Progress</h3>
+            <div class="ring-row">
+              <div class="ring-wrap">
+                <svg width="96" height="96" viewBox="0 0 96 96">
+                  <circle class="r-bg" cx="48" cy="48" r="40"/>
+                  <circle class="r-fill" id="ringFill" cx="48" cy="48" r="40"
+                    stroke="url(#rg)" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                  <defs>
+                    <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#a855f7"/>
+                      <stop offset="100%" stop-color="#3b82f6"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="ring-text">
+                  <div class="r-pct" id="ringPct">0%</div>
+                  <div class="r-sub">Complete</div>
+                </div>
+              </div>
+              <div class="ms-list" id="msList"></div>
+            </div>
+          </div>
+
+          <div class="ready-card">
+            <h3>💼 Job Readiness</h3>
+            <div class="r-bars">
+              <div class="rbl"><span>Skills</span><span id="rSkills">0%</span></div>
+              <div class="rb"><div class="rbf" id="rbSkills" style="width:0%;background:linear-gradient(90deg,#a855f7,#3b82f6)"></div></div>
+              <div class="rbl"><span>Projects</span><span id="rProj">0%</span></div>
+              <div class="rb"><div class="rbf" id="rbProj" style="width:0%;background:linear-gradient(90deg,#06b6d4,#22c55e)"></div></div>
+              <div class="rbl"><span>Interview Prep</span><span id="rInt">0%</span></div>
+              <div class="rb"><div class="rbf" id="rbInt" style="width:0%;background:linear-gradient(90deg,#f59e0b,#f97316)"></div></div>
+              <div class="rbl"><span>Portfolio</span><span id="rPort">0%</span></div>
+              <div class="rb"><div class="rbf" id="rbPort" style="width:0%;background:linear-gradient(90deg,#ff6b9d,#a855f7)"></div></div>
+            </div>
+            <div class="ready-tip" id="readyTip">Complete more milestones to increase your job readiness!</div>
+          </div>
+        </div>
+
+        <!-- Upcoming milestones -->
+        <div class="up-card">
+          <h3>⏭️ Upcoming Milestones</h3>
+          <div id="upcomingList"></div>
+        </div>
+      </div>
+
+      <!-- ── JOURNEY ── -->
+      <div class="view" id="v-journey">
+        <div class="sec-title">
+          <h2>🗺️ My Career Journey</h2>
+          <p>Your personalised roadmap from student to first job. Mark stages complete as you progress!</p>
+        </div>
+
+        <div class="j-header">
+          <div>
+            <h2 id="jTitle">Climbing Your Future 🏔️</h2>
+            <p id="jSub">Complete each stage to unlock the next</p>
+          </div>
+          <div class="j-pct">
+            <div class="p-num" id="jPct">0%</div>
+            <div class="p-lbl">to First Job</div>
+          </div>
+        </div>
+
+        <!-- Path Tabs -->
+        <div class="path-tabs">
+          <button class="path-tab active" onclick="switchPath('main',this)">🎓 Main Roadmap</button>
+          <button class="path-tab" onclick="switchPath('internship',this)">💼 Internship Path</button>
+          <button class="path-tab" onclick="switchPath('freelance',this)">💻 Freelance Path</button>
+        </div>
+
+        <div id="mainPath">
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+        <div id="internshipPath" style="display:none">
+          <div class="path-cards">
+            <div class="path-card" style="border-color:rgba(168,85,247,.3)">
+              <div class="pc-header">
+                <div class="pc-icon">💼</div>
+                <div><div class="pc-title">Internship Roadmap</div></div>
+                <div class="pc-badge" style="background:rgba(168,85,247,.2);color:#a855f7">Recommended</div>
+              </div>
+              <ul class="pc-steps">
+                <li>Build 2-3 portfolio projects</li>
+                <li>Update LinkedIn & resume</li>
+                <li>Apply on Internshala, LinkedIn, AngelList</li>
+                <li>Prepare for technical rounds</li>
+                <li>Ace the interview with STAR method</li>
+                <li>Get your offer letter 🎉</li>
+              </ul>
+              <button class="pc-cta" style="background:linear-gradient(135deg,#a855f7,#3b82f6)" onclick="window.open('https://www.youtube.com/results?search_query=how+to+get+internship+2024','_blank')">▶ Watch Guide on YouTube</button>
+            </div>
+            <div class="path-card" style="border-color:rgba(6,182,212,.3)">
+              <div class="pc-header">
+                <div class="pc-icon">🌐</div>
+                <div><div class="pc-title">Top Platforms</div></div>
+              </div>
+              <ul class="pc-steps">
+                <li>Internshala — India's #1 internship site</li>
+                <li>LinkedIn — Professional network</li>
+                <li>AngelList / Wellfound — Startups</li>
+                <li>Indeed — Job & internship listings</li>
+                <li>Naukri — Corporate roles</li>
+                <li>Unstop — Competitions & hiring</li>
+              </ul>
+              <button class="pc-cta" style="background:linear-gradient(135deg,#06b6d4,#22c55e)" onclick="window.open('https://internshala.com','_blank')">🔗 Open Internshala</button>
+            </div>
+            <div class="path-card" style="border-color:rgba(245,158,11,.3)">
+              <div class="pc-header">
+                <div class="pc-icon">📝</div>
+                <div><div class="pc-title">Interview Tips</div></div>
+              </div>
+              <ul class="pc-steps">
+                <li>Research the company thoroughly</li>
+                <li>Practice coding on LeetCode daily</li>
+                <li>Prepare 3-5 project stories (STAR)</li>
+                <li>Mock interview with a friend</li>
+                <li>Send thank-you email after interview</li>
+                <li>Negotiate your stipend confidently</li>
+              </ul>
+              <button class="pc-cta" style="background:linear-gradient(135deg,#f59e0b,#f97316)" onclick="window.open('https://www.youtube.com/results?search_query=internship+interview+tips','_blank')">▶ Watch Tips</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="freelancePath" style="display:none">
+          <div class="path-cards">
+            <div class="path-card" style="border-color:rgba(34,197,94,.3)">
+              <div class="pc-header">
+                <div class="pc-icon">💰</div>
+                <div><div class="pc-title">Freelance Roadmap</div></div>
+                <div class="pc-badge" style="background:rgba(34,197,94,.2);color:#22c55e">Earn While Learning</div>
+              </div>
+              <ul class="pc-steps">
+                <li>Master 1 skill deeply (3-6 months)</li>
+                <li>Build 3 sample/portfolio projects</li>
+                <li>Create Fiverr & Upwork profiles</li>
+                <li>Offer services at competitive rates</li>
+                <li>Get first 5-star review</li>
+                <li>Scale to ₹50K+ per month 🚀</li>
+              </ul>
+              <button class="pc-cta" style="background:linear-gradient(135deg,#22c55e,#06b6d4)" onclick="window.open('https://www.youtube.com/results?search_query=how+to+start+freelancing+for+beginners','_blank')">▶ Watch Guide</button>
+            </div>
+            <div class="path-card" style="border-color:rgba(249,115,22,.3)">
+              <div class="pc-header">
+                <div class="pc-icon">🌍</div>
+                <div><div class="pc-title">Freelance Platforms</div></div>
+              </div>
+              <ul class="pc-steps">
+                <li>Fiverr — Gig-based work</li>
+                <li>Upwork — Hourly & fixed contracts</li>
+                <li>Freelancer.com — Competitive bids</li>
+                <li>Toptal — Premium developers</li>
+                <li>99designs — Designers</li>
+                <li>PeoplePerHour — UK market</li>
+              </ul>
+              <button class="pc-cta" style="background:linear-gradient(135deg,#f97316,#ef4444)" onclick="window.open('https://www.fiverr.com','_blank')">🔗 Open Fiverr</button>
+            </div>
+            <div class="path-card" style="border-color:rgba(255,107,157,.3)">
+              <div class="pc-header">
+                <div class="pc-icon">📈</div>
+                <div><div class="pc-title">Income Milestones</div></div>
+              </div>
+              <ul class="pc-steps">
+                <li>First ₹500 — Proof of concept!</li>
+                <li>₹5,000/month — Part-time viable</li>
+                <li>₹20,000/month — Consistent client</li>
+                <li>₹50,000/month — Full-time freelancer</li>
+                <li>₹1L+/month — Expert level</li>
+                <li>Build your agency 🏢</li>
+              </ul>
+              <button class="pc-cta" style="background:linear-gradient(135deg,#ff6b9d,#a855f7)" onclick="window.open('https://www.youtube.com/results?search_query=freelancing+income+milestones','_blank')">▶ Inspiration</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COURSES ── -->
+      <div class="view" id="v-courses">
+        <div class="sec-title">
+          <h2>📚 Learn From the Best</h2>
+          <p>Click any card to open the best YouTube channel instantly — curated for your career goal!</p>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" onclick="filterCards('all',this)">🌟 All</button>
+          <button class="filter-btn" onclick="filterCards('tech',this)">💻 Tech</button>
+          <button class="filter-btn" onclick="filterCards('creative',this)">🎨 Creative</button>
+          <button class="filter-btn" onclick="filterCards('language',this)">🌍 Languages</button>
+          <button class="filter-btn" onclick="filterCards('business',this)">💼 Business</button>
+          <button class="filter-btn" onclick="filterCards('lifestyle',this)">🏋️ Lifestyle</button>
+        </div>
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+
+      <!-- ── ACHIEVEMENTS ── -->
+      <div class="view" id="v-achievements">
+        <div class="sec-title">
+          <h2>🏆 Achievements</h2>
+          <p>Earn badges as you complete milestones on your journey!</p>
+        </div>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+
+      <!-- ── PROFILE ── -->
+      <div class="view" id="v-profile">
+        <div class="sec-title">
+          <h2>👤 My Profile</h2>
+          <p>Update your details to personalise your roadmap</p>
+        </div>
+        <div class="profile-wrap">
+          <div class="p-card">
+            <div class="p-avatar-row">
+              <div class="p-av" id="pAv">🎓</div>
+              <div>
+                <div class="p-av-name" id="pAvName">Student</div>
+                <div class="p-av-sub" id="pAvSub">Setting up...</div>
+              </div>
+            </div>
+            <div class="p-field">
+              <label>Your Name</label>
+              <input id="pName" type="text" placeholder="Enter your name"/>
+            </div>
+            <div class="p-field">
+              <label>Education Level</label>
+              <select id="pLevel">
+                <option value="0">🏫 11th Standard</option>
+                <option value="1">📚 12th Standard</option>
+                <option value="2">🎓 Diploma</option>
+                <option value="3">🎓 Degree – 1st Year</option>
+                <option value="4">🎓 Degree – 2nd Year</option>
+                <option value="5">🎓 Degree – 3rd Year</option>
+                <option value="6">🎓 Degree – Final Year</option>
+                <option value="7">👨‍🎓 Graduate</option>
+              </select>
+            </div>
+            <div class="p-field">
+              <label>Stream / Specialisation</label>
+              <select id="pStream">
+                <option>Science / Engineering</option>
+                <option>Commerce / Business</option>
+                <option>Arts / Humanities</option>
+                <option>Computer Science / IT</option>
+                <option>Design / Media</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="p-field">
+              <label>Career Goal</label>
+              <select id="pInterest">
+                <option value="coding">💻 Coding</option>
+                <option value="videoEditing">🎬 Video Editing</option>
+                <option value="gaming">🎮 Gaming</option>
+                <option value="design">🎨 Graphic Design</option>
+                <option value="ai">🤖 AI & Machine Learning</option>
+                <option value="languages">🗣️ Languages</option>
+                <option value="photography">📸 Photography</option>
+                <option value="business">💼 Business</option>
+                <option value="data">📊 Data Analytics</option>
+                <option value="cyber">🔐 Cybersecurity</option>
+              </select>
+            </div>
+            <button class="save-btn" onclick="saveProfile()">💾 Save Changes</button>
+            <button class="reset-btn" onclick="resetAll()">🔄 Reset All Progress</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <footer>
+      🚀 <strong>SkillShot</strong> — From Student to First Job &nbsp;|&nbsp;
+      <span style="color:#a855f7">Your journey starts today! 🎉</span>
+    </footer>
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- Course Modal -->
+<div class="cm-overlay" id="cmOverlay">
+  <div class="cm-box">
+    <div class="cm-em" id="cmEm"></div>
+    <h3 id="cmTitle"></h3>
+    <p id="cmDesc"></p>
+    <div class="cm-btns">
+      <button class="btn-pri" onclick="openYT()">▶ Open YouTube</button>
+      <button class="btn-out" onclick="closeCM()">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ <span id="toastMsg"></span></div>
+
+<script>
+/* ══════════════════════════════════════════
+   STATE & STORAGE
+══════════════════════════════════════════ */
+const STORAGE_KEY = 'skillshot_v2';
+let S = loadState();
+
+function defaultState(){
+  return {
+    name:'',educationLevel:null,stream:'',careerInterest:null,
+    xp:0,streak:0,lastLogin:null,completedStages:[],
+    onboarded:false,currentView:'dashboard',
+  };
+}
+function loadState(){
+  try{ const d=localStorage.getItem(STORAGE_KEY); return d?JSON.parse(d):defaultState(); }
+  catch(e){ return defaultState(); }
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(S)); }
+
+/* ══════════════════════════════════════════
+   EDUCATION LEVELS
+══════════════════════════════════════════ */
+const EDU_LEVELS=['🏫 11th Standard','📚 12th Standard','🎓 Diploma',
+  '🎓 Degree – 1st Year','🎓 Degree – 2nd Year','🎓 Degree – 3rd Year',
+  '🎓 Degree – Final Year','👨‍🎓 Graduate'];
+
+/* ══════════════════════════════════════════
+   INTEREST LABELS
+══════════════════════════════════════════ */
+const INT_LABELS={
+  coding:'💻 Coding',videoEditing:'🎬 Video Editing',gaming:'🎮 Gaming',
+  design:'🎨 Graphic Design',ai:'🤖 AI & ML',languages:'🗣️ Languages',
+  photography:'📸 Photography',business:'💼 Business',
+  data:'📊 Data Analytics',cyber:'🔐 Cybersecurity'
+};
+
+/* ══════════════════════════════════════════
+   ROADMAP STAGES DATA
+══════════════════════════════════════════ */
+// eduStart: min education level index to show (0=11th). -1 means always show.
+// autoCompleteBelow: auto-complete if user's level index > this value
+const ALL_STAGES=[
+  {id:0,emoji:'🏫',title:'11th Standard',
+   desc:'Master your core subjects — Maths, Science, Commerce or Arts. Build a strong academic foundation and start exploring what you love.',
+   tags:['Academics','Foundation','Explore'],xp:100,eduStart:0,autoBelow:-1,
+   resources:{
+     default:[{n:'Study Tips for 11th',ch:'Physics Wallah',url:'https://www.youtube.com/@PhysicsWallah'}],
+     coding:[{n:'Programming Logic Basics',ch:'CS50 Harvard',url:'https://www.youtube.com/@cs50'}],
+     ai:[{n:'Intro to Computers & Logic',ch:'Khan Academy',url:'https://www.youtube.com/@khanacademy'}],
+     design:[{n:'Art Basics for Beginners',ch:'Proko',url:'https://www.youtube.com/@Proko'}],
+   }
+  },
+  {id:1,emoji:'📚',title:'12th Standard',
+   desc:'Board exams, entrance exam preparation, and your first steps into skill building outside academics.',
+   tags:['Boards','Entrance Prep','First Skills'],xp:120,eduStart:0,autoBelow:0,
+   resources:{
+     default:[{n:'12th Board Preparation',ch:'Physics Wallah',url:'https://www.youtube.com/@PhysicsWallah'}],
+     coding:[{n:'Learn Python for Beginners',ch:'Tech With Tim',url:'https://www.youtube.com/@TechWithTim'}],
+     design:[{n:'Canva Design Basics',ch:'Canva',url:'https://www.youtube.com/results?search_query=canva+design+tutorial+beginners'}],
+     videoEditing:[{n:'Mobile Video Editing',ch:'Premiere Gal',url:'https://www.youtube.com/@PremiereGal'}],
+   }
+  },
+  {id:2,emoji:'🎓',title:'Higher Education',
+   desc:'Choose your college, course, or diploma. Start networking with like-minded peers and industry mentors.',
+   tags:['College','Course Selection','Network'],xp:150,eduStart:0,autoBelow:1,
+   resources:{
+     default:[{n:'How to Choose the Right Course',ch:'Ali Abdaal',url:'https://www.youtube.com/@aliabdaal'}],
+     coding:[{n:'CS Degree vs Self-Taught',ch:'Fireship',url:'https://www.youtube.com/@Fireship'}],
+     business:[{n:'Choosing a Business Degree',ch:'Graham Stephan',url:'https://www.youtube.com/@GrahamStephan'}],
+   }
+  },
+  {id:3,emoji:'💡',title:'Skill Foundation',
+   desc:'Start building the core technical skills for your chosen career. Focus on fundamentals — the base everything else stands on.',
+   tags:['Core Skills','Fundamentals','Tools'],xp:200,eduStart:0,autoBelow:1,
+   resources:{
+     coding:[{n:'Web Dev Crash Course',ch:'Traversy Media',url:'https://www.youtube.com/@TraversyMedia'},{n:'CS50 — Intro to CS',ch:'Harvard',url:'https://www.youtube.com/@cs50'}],
+     videoEditing:[{n:'Premiere Pro Basics',ch:'Premiere Gal',url:'https://www.youtube.com/@PremiereGal'},{n:'DaVinci Resolve Full Course',ch:'Casey Faris',url:'https://www.youtube.com/results?search_query=davinci+resolve+full+course+2024'}],
+     gaming:[{n:'Game Design Foundations',ch:'GMTK',url:'https://www.youtube.com/@GMTK'},{n:'Unity Beginner Course',ch:'Brackeys',url:'https://www.youtube.com/@Brackeys'}],
+     design:[{n:'Graphic Design Theory',ch:'Will Paterson',url:'https://www.youtube.com/@WillPatersonDesign'},{n:'Figma for Beginners',ch:'Figma',url:'https://www.youtube.com/results?search_query=figma+for+beginners+2024'}],
+     ai:[{n:'Neural Networks from Scratch',ch:'3Blue1Brown',url:'https://www.youtube.com/@3blue1brown'},{n:'Python ML Basics',ch:'Sentdex',url:'https://www.youtube.com/@sentdex'}],
+     languages:[{n:'Learn English Fast',ch:'English with Lucy',url:'https://www.youtube.com/@EnglishWithLucy'},{n:'Spanish for Beginners',ch:'SpanishPod101',url:'https://www.youtube.com/@SpanishPod101'}],
+     photography:[{n:'Camera Basics for Beginners',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'},{n:'Composition Rules',ch:'Sean Tucker',url:'https://www.youtube.com/@SeanTucker'}],
+     business:[{n:'Business Fundamentals',ch:'Ali Abdaal',url:'https://www.youtube.com/@aliabdaal'},{n:'Marketing Basics',ch:'Neil Patel',url:'https://www.youtube.com/@neilpatel'}],
+     data:[{n:'Excel for Data Analysis',ch:'Alex The Analyst',url:'https://www.youtube.com/@AlexTheAnalyst'},{n:'SQL Full Course',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+     cyber:[{n:'Networking Fundamentals',ch:'NetworkChuck',url:'https://www.youtube.com/@NetworkChuck'},{n:'Linux for Beginners',ch:'John Hammond',url:'https://www.youtube.com/@_JohnHammond'}],
+     default:[{n:'Learning How to Learn',ch:'Coursera',url:'https://www.youtube.com/results?search_query=learning+how+to+learn+techniques'}],
+   }
+  },
+  {id:4,emoji:'🌱',title:'Beginner Level',
+   desc:'Dive deep into your chosen field. Complete beginner courses, build small projects and get comfortable with the tools.',
+   tags:['First Projects','Courses','Tools'],xp:250,eduStart:0,autoBelow:-1,
+   resources:{
+     coding:[{n:'100 Days of Code',ch:'Dr. Angela Yu',url:'https://www.youtube.com/results?search_query=100+days+of+code+python+angela+yu'},{n:'JavaScript Full Course',ch:'The Net Ninja',url:'https://www.youtube.com/@NetNinja'}],
+     videoEditing:[{n:'Full Premiere Pro Course',ch:'Justin Odisho',url:'https://www.youtube.com/results?search_query=premiere+pro+full+course+justin+odisho'},{n:'Transitions & Effects',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'}],
+     gaming:[{n:'Unity 2D Complete Course',ch:'Brackeys',url:'https://www.youtube.com/@Brackeys'},{n:'Game Art Basics',ch:'Blackthornprod',url:'https://www.youtube.com/@Blackthornprod'}],
+     design:[{n:'Adobe Illustrator Course',ch:'Satori Graphics',url:'https://www.youtube.com/@SatoriGraphics'},{n:'Logo Design Process',ch:'Will Paterson',url:'https://www.youtube.com/@WillPatersonDesign'}],
+     ai:[{n:'Machine Learning Crash Course',ch:'Google Developers',url:'https://www.youtube.com/results?search_query=google+machine+learning+crash+course'},{n:'Pandas & NumPy Basics',ch:'Corey Schafer',url:'https://www.youtube.com/@coreyms'}],
+     languages:[{n:'French A1 Full Course',ch:'Learn French with Alexa',url:'https://www.youtube.com/@learnfrenchwithalexa'},{n:'Japanese from Zero',ch:'JapanesePod101',url:'https://www.youtube.com/@JapanesePod101'}],
+     photography:[{n:'Golden Hour Photography',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'},{n:'Lightroom Editing Tutorial',ch:'Signature Edits',url:'https://www.youtube.com/results?search_query=lightroom+editing+tutorial+2024'}],
+     business:[{n:'Start Your Business from Scratch',ch:'Graham Stephan',url:'https://www.youtube.com/@GrahamStephan'},{n:'Digital Marketing 101',ch:'Neil Patel',url:'https://www.youtube.com/@neilpatel'}],
+     data:[{n:'Python for Data Science',ch:'Alex The Analyst',url:'https://www.youtube.com/@AlexTheAnalyst'},{n:'Tableau for Beginners',ch:'Luke Barousse',url:'https://www.youtube.com/@LukeBarousse'}],
+     cyber:[{n:'Ethical Hacking Full Course',ch:'NetworkChuck',url:'https://www.youtube.com/@NetworkChuck'},{n:'TryHackMe for Beginners',ch:'John Hammond',url:'https://www.youtube.com/@_JohnHammond'}],
+     default:[{n:'Skills Roadmap Guide',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+   }
+  },
+  {id:5,emoji:'🚀',title:'Intermediate Level',
+   desc:'Take your skills to the next level. Work on complex projects, learn advanced tools, and start understanding industry standards.',
+   tags:['Advanced Tools','Complex Projects','Industry'],xp:300,eduStart:0,autoBelow:-1,
+   resources:{
+     coding:[{n:'React.js Full Course',ch:'Traversy Media',url:'https://www.youtube.com/@TraversyMedia'},{n:'Node.js & Express',ch:'The Net Ninja',url:'https://www.youtube.com/@NetNinja'}],
+     videoEditing:[{n:'Color Grading Masterclass',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'},{n:'Motion Graphics in AE',ch:'Video Copilot',url:'https://www.youtube.com/results?search_query=after+effects+motion+graphics+2024'}],
+     gaming:[{n:'Advanced Unity Systems',ch:'Jason Weimann',url:'https://www.youtube.com/results?search_query=unity+advanced+systems+2024'},{n:'Blender 3D Modeling',ch:'Blender Guru',url:'https://www.youtube.com/@blenderguru'}],
+     design:[{n:'Brand Identity Design',ch:'The Futur',url:'https://www.youtube.com/@thefutur'},{n:'UI/UX Design Principles',ch:'DesignCourse',url:'https://www.youtube.com/@DesignCourse'}],
+     ai:[{n:'Deep Learning Specialization',ch:'Andrew Ng',url:'https://www.youtube.com/results?search_query=andrew+ng+deep+learning+2024'},{n:'TensorFlow Full Course',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+     languages:[{n:'B1-B2 Language Mastery',ch:'Easy German',url:'https://www.youtube.com/@EasyGerman'},{n:'Business English',ch:'English with Lucy',url:'https://www.youtube.com/@EnglishWithLucy'}],
+     photography:[{n:'Portrait Photography Masterclass',ch:'Sean Tucker',url:'https://www.youtube.com/@SeanTucker'},{n:'Photoshop Advanced',ch:'PHLEARN',url:'https://www.youtube.com/@PHLEARN'}],
+     business:[{n:'Growth Hacking Strategies',ch:'Neil Patel',url:'https://www.youtube.com/@neilpatel'},{n:'Building a Personal Brand',ch:'Gary Vee',url:'https://www.youtube.com/@garyvee'}],
+     data:[{n:'Power BI Full Course',ch:'Guy in a Cube',url:'https://www.youtube.com/@GuyInACube'},{n:'Statistics for Data Science',ch:'StatQuest',url:'https://www.youtube.com/@statquest'}],
+     cyber:[{n:'Penetration Testing Course',ch:'TCM Security',url:'https://www.youtube.com/@TCMSecurityAcademy'},{n:'CTF Challenges',ch:'John Hammond',url:'https://www.youtube.com/@_JohnHammond'}],
+     default:[{n:'Intermediate Skills Guide',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+   }
+  },
+  {id:6,emoji:'⚡',title:'Advanced Level',
+   desc:'Master your craft. Deep-dive into specialisations, contribute to open source, and develop an expert-level understanding.',
+   tags:['Expert','Open Source','Specialisation'],xp:400,eduStart:0,autoBelow:-1,
+   resources:{
+     coding:[{n:'System Design Masterclass',ch:'Hussein Nasser',url:'https://www.youtube.com/@hnasr'},{n:'Open Source Contribution',ch:'Fireship',url:'https://www.youtube.com/@Fireship'}],
+     videoEditing:[{n:'Cinematic Filmmaking',ch:'Casey Neistat',url:'https://www.youtube.com/@casey'},{n:'Professional Color Grade',ch:'Darren Mostyn',url:'https://www.youtube.com/results?search_query=professional+color+grading+2024'}],
+     gaming:[{n:'AAA Game Design',ch:'GMTK',url:'https://www.youtube.com/@GMTK'},{n:'Shader Programming',ch:'Freya Holmér',url:'https://www.youtube.com/results?search_query=shader+programming+unity+2024'}],
+     design:[{n:'Advanced UX Research',ch:'NN/g Nielsen Norman',url:'https://www.youtube.com/results?search_query=ux+research+advanced+2024'},{n:'Design Systems',ch:'The Futur',url:'https://www.youtube.com/@thefutur'}],
+     ai:[{n:'Large Language Models',ch:'Andrej Karpathy',url:'https://www.youtube.com/@AndrejKarpathy'},{n:'MLOps & Deployment',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+     languages:[{n:'C2 Fluency Techniques',ch:'Olly Richards',url:'https://www.youtube.com/results?search_query=fluency+mastery+language+learning'},{n:'Accent Neutralisation',ch:'Accent\'s Way',url:'https://www.youtube.com/results?search_query=accent+neutralization+english'}],
+     photography:[{n:'Commercial Photography',ch:'Karl Taylor',url:'https://www.youtube.com/results?search_query=commercial+photography+masterclass'},{n:'Photo Editing Mastery',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'}],
+     business:[{n:'Scaling a Business',ch:'Alex Hormozi',url:'https://www.youtube.com/@AlexHormozi'},{n:'VC & Startup Funding',ch:'Y Combinator',url:'https://www.youtube.com/@ycombinator'}],
+     data:[{n:'Machine Learning for Analysts',ch:'Ken Jee',url:'https://www.youtube.com/@KenJee_ds'},{n:'dbt + BigQuery',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+     cyber:[{n:'Red Team Operations',ch:'TCM Security',url:'https://www.youtube.com/@TCMSecurityAcademy'},{n:'OSCP Preparation',ch:'John Hammond',url:'https://www.youtube.com/@_JohnHammond'}],
+     default:[{n:'Advanced Learning Resources',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+   }
+  },
+  {id:7,emoji:'🛠️',title:'Real-World Projects',
+   desc:'Build 3-5 impactful projects that solve real problems. Use GitHub, deploy live, and document everything. This is what gets you hired.',
+   tags:['GitHub','Live Projects','Documentation'],xp:350,eduStart:0,autoBelow:-1,
+   resources:{
+     coding:[{n:'Build 15 JavaScript Projects',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'},{n:'Full-Stack Projects',ch:'Traversy Media',url:'https://www.youtube.com/@TraversyMedia'}],
+     videoEditing:[{n:'Build a YouTube Channel',ch:'Think Media',url:'https://www.youtube.com/@ThinkMedia'},{n:'Short Film Production',ch:'Film Riot',url:'https://www.youtube.com/@filmriot'}],
+     gaming:[{n:'Complete Game in 1 Week',ch:'Brackeys',url:'https://www.youtube.com/@Brackeys'},{n:'Publish to Steam',ch:'Jonas Tyroller',url:'https://www.youtube.com/results?search_query=publish+game+to+steam+tutorial'}],
+     design:[{n:'Real Brand Identity Projects',ch:'Will Paterson',url:'https://www.youtube.com/@WillPatersonDesign'},{n:'Design Portfolio Projects',ch:'Satori Graphics',url:'https://www.youtube.com/@SatoriGraphics'}],
+     ai:[{n:'Build AI Projects from Scratch',ch:'Nicholas Renotte',url:'https://www.youtube.com/results?search_query=nicholas+renotte+ai+projects'},{n:'Deploy ML Models',ch:'Sentdex',url:'https://www.youtube.com/@sentdex'}],
+     photography:[{n:'30-Day Photo Challenge',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'},{n:'Build a Photography Portfolio',ch:'Sean Tucker',url:'https://www.youtube.com/@SeanTucker'}],
+     business:[{n:'Launch Your First Product',ch:'Ali Abdaal',url:'https://www.youtube.com/@aliabdaal'},{n:'Build & Sell Online Course',ch:'Pat Flynn',url:'https://www.youtube.com/results?search_query=how+to+build+online+course+and+sell'}],
+     data:[{n:'Data Science Portfolio Projects',ch:'Ken Jee',url:'https://www.youtube.com/@KenJee_ds'},{n:'Kaggle Competitions',ch:'Abhishek Thakur',url:'https://www.youtube.com/results?search_query=kaggle+competition+tutorial+2024'}],
+     cyber:[{n:'Build a Home Lab',ch:'NetworkChuck',url:'https://www.youtube.com/@NetworkChuck'},{n:'Write a Vulnerability Report',ch:'John Hammond',url:'https://www.youtube.com/@_JohnHammond'}],
+     default:[{n:'Project Ideas for Beginners',ch:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp'}],
+   }
+  },
+  {id:8,emoji:'🎨',title:'Portfolio Building',
+   desc:'Showcase your best work in a professional portfolio. A stunning portfolio gets you interviews without applying — recruiters come to you.',
+   tags:['Portfolio','GitHub','Personal Brand'],xp:280,eduStart:0,autoBelow:-1,
+   resources:{
+     coding:[{n:'Build a Portfolio Website',ch:'Kevin Powell',url:'https://www.youtube.com/@KevinPowell'},{n:'GitHub Profile Guide',ch:'Fireship',url:'https://www.youtube.com/@Fireship'}],
+     design:[{n:'Behance Portfolio Tips',ch:'Will Paterson',url:'https://www.youtube.com/@WillPatersonDesign'},{n:'Portfolio Case Studies',ch:'The Futur',url:'https://www.youtube.com/@thefutur'}],
+     videoEditing:[{n:'YouTube Portfolio Setup',ch:'Think Media',url:'https://www.youtube.com/@ThinkMedia'},{n:'Video Reel Creation',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'}],
+     photography:[{n:'Photography Portfolio Website',ch:'Sean Tucker',url:'https://www.youtube.com/@SeanTucker'},{n:'500px & Instagram Strategy',ch:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon'}],
+     data:[{n:'Data Portfolio Tips',ch:'Alex The Analyst',url:'https://www.youtube.com/@AlexTheAnalyst'},{n:'Tableau Public Portfolio',ch:'Luke Barousse',url:'https://www.youtube.com/@LukeBarousse'}],
+     default:[{n:'Portfolio Building Guide',ch:'Ali Abdaal',url:'https://www.youtube.com/@aliabdaal'}],
+   }
+  },
+  {id:9,emoji:'💼',title:'Internship',
+   desc:'Get real industry experience. Apply on Internshala, LinkedIn, and AngelList. Even unpaid internships are golden — experience trumps everything.',
+   tags:['Internshala','LinkedIn','Experience'],xp:400,eduStart:0,autoBelow:-1,
+   resources:{
+     default:[
+       {n:'How to Get Internship',ch:'LinkedIn Learning',url:'https://www.youtube.com/results?search_query=how+to+get+internship+2024'},
+       {n:'Internship Interview Prep',ch:'Jeff Su',url:'https://www.youtube.com/results?search_query=internship+interview+preparation+tips'},
+     ],
+     coding:[{n:'Software Engineering Internship Tips',ch:'TechLead',url:'https://www.youtube.com/results?search_query=software+engineering+internship+tips+2024'}],
+   }
+  },
+  {id:10,emoji:'📝',title:'Resume & LinkedIn',
+   desc:'Write an ATS-friendly resume. Optimise LinkedIn with the right headline, keywords, and project descriptions. Make recruiters find YOU.',
+   tags:['Resume','LinkedIn','ATS'],xp:220,eduStart:0,autoBelow:-1,
+   resources:{
+     default:[
+       {n:'Perfect Resume for Freshers',ch:'Jeff Su',url:'https://www.youtube.com/results?search_query=perfect+resume+freshers+2024'},
+       {n:'LinkedIn Profile Optimisation',ch:'Jeff Su',url:'https://www.youtube.com/results?search_query=linkedin+profile+optimization+2024'},
+     ]
+   }
+  },
+  {id:11,emoji:'🎤',title:'Interview Preparation',
+   desc:'Practice coding problems on LeetCode daily. Study system design. Do mock interviews with friends. Confidence comes from preparation.',
+   tags:['LeetCode','Mock Interview','System Design'],xp:350,eduStart:0,autoBelow:-1,
+   resources:{
+     default:[
+       {n:'LeetCode for Beginners',ch:'NeetCode',url:'https://www.youtube.com/@NeetCode'},
+       {n:'Interview Prep Masterclass',ch:'TechLead',url:'https://www.youtube.com/results?search_query=technical+interview+preparation+2024'},
+     ],
+     coding:[{n:'Blind 75 LeetCode Problems',ch:'NeetCode',url:'https://www.youtube.com/@NeetCode'}],
+     data:[{n:'SQL Interview Questions',ch:'Alex The Analyst',url:'https://www.youtube.com/@AlexTheAnalyst'}],
+     design:[{n:'Portfolio Interview Tips',ch:'The Futur',url:'https://www.youtube.com/@thefutur'}],
+   }
+  },
+  {id:12,emoji:'🎉',title:'🎉 FIRST JOB ACHIEVED!',
+   desc:'You did it! Congratulations on your first job offer! 🥳 Remember — this is not the end, it\'s the beginning. Keep learning, keep growing, and aim for greatness!',
+   tags:['🚀 Hired!','New Journey','Keep Growing'],xp:1000,eduStart:0,autoBelow:-1,
+   resources:{
+     default:[
+       {n:'First 90 Days at a New Job',ch:'Jeff Su',url:'https://www.youtube.com/results?search_query=first+90+days+new+job+tips'},
+       {n:'Career Growth Strategies',ch:'Ali Abdaal',url:'https://www.youtube.com/@aliabdaal'},
+     ]
+   }
+  },
+];
+
+/* ══════════════════════════════════════════
+   COURSES DATA (preserved from original)
+══════════════════════════════════════════ */
+const COURSES=[
+  {cat:'tech',emoji:'💻',label:'Web Development',title:'Full-Stack Web Dev',desc:'HTML, CSS, JS, React, Node — learn everything from scratch to pro.',channel:'Traversy Media',url:'https://www.youtube.com/@TraversyMedia',cg:'linear-gradient(135deg,#3b82f6,#8b5cf6)',ca:'#60a5fa'},
+  {cat:'tech',emoji:'🐍',label:'Python',title:'Python Programming',desc:'One of the most in-demand skills. From basics to AI/ML with Python.',channel:'Tech With Tim',url:'https://www.youtube.com/@TechWithTim',cg:'linear-gradient(135deg,#f59e0b,#f97316)',ca:'#fbbf24'},
+  {cat:'tech',emoji:'🤖',label:'AI & Machine Learning',title:'AI & ML Mastery',desc:'Neural networks, deep learning, and ML projects explained simply.',channel:'freeCodeCamp',url:'https://www.youtube.com/@freecodecamp',cg:'linear-gradient(135deg,#8b5cf6,#06b6d4)',ca:'#a78bfa'},
+  {cat:'tech',emoji:'🛡️',label:'Cyber Security',title:'Ethical Hacking',desc:'Penetration testing, networking, and cybersecurity from zero to hero.',channel:'NetworkChuck',url:'https://www.youtube.com/@NetworkChuck',cg:'linear-gradient(135deg,#22c55e,#06b6d4)',ca:'#4ade80'},
+  {cat:'tech',emoji:'📱',label:'App Development',title:'Flutter & Mobile Apps',desc:'Build beautiful cross-platform apps for Android & iOS with Flutter.',channel:'Fireship',url:'https://www.youtube.com/@Fireship',cg:'linear-gradient(135deg,#06b6d4,#3b82f6)',ca:'#22d3ee'},
+  {cat:'tech',emoji:'🗄️',label:'Data Science',title:'Data Science & Analytics',desc:'Excel, SQL, Python, Pandas — become a data analyst recruiters want.',channel:'Alex The Analyst',url:'https://www.youtube.com/@AlexTheAnalyst',cg:'linear-gradient(135deg,#f97316,#ef4444)',ca:'#fb923c'},
+  {cat:'creative',emoji:'🎬',label:'Video Editing',title:'Video Editing Pro',desc:'Premiere Pro, DaVinci Resolve, cuts, color grading & effects.',channel:'Peter McKinnon',url:'https://www.youtube.com/@PeterMcKinnon',cg:'linear-gradient(135deg,#ef4444,#f97316)',ca:'#f87171'},
+  {cat:'creative',emoji:'🎮',label:'Gaming',title:'Game Dev & Gaming',desc:'Unity, Godot, game design — learn to build your own games!',channel:'Brackeys',url:'https://www.youtube.com/@Brackeys',cg:'linear-gradient(135deg,#a855f7,#3b82f6)',ca:'#c084fc'},
+  {cat:'creative',emoji:'🎨',label:'Graphic Design',title:'Graphic Design & Branding',desc:'Photoshop, Illustrator, Canva, typography & brand identity design.',channel:'Will Paterson',url:'https://www.youtube.com/@WillPatersonDesign',cg:'linear-gradient(135deg,#ff6b9d,#a855f7)',ca:'#f472b6'},
+  {cat:'creative',emoji:'📸',label:'Photography',title:'Photography & Lightroom',desc:'Camera basics, composition, lighting, and photo editing.',channel:'Sean Tucker',url:'https://www.youtube.com/@SeanTucker',cg:'linear-gradient(135deg,#06b6d4,#22c55e)',ca:'#34d399'},
+  {cat:'creative',emoji:'🎵',label:'Music Production',title:'Music & Beat Making',desc:'FL Studio, Ableton, chord progressions and music theory simplified.',channel:'In The Mix',url:'https://www.youtube.com/@InTheMix',cg:'linear-gradient(135deg,#f59e0b,#ef4444)',ca:'#fcd34d'},
+  {cat:'creative',emoji:'✏️',label:'Drawing & Art',title:'Digital Art & Illustration',desc:'Procreate, anatomy, character design — zero artistic ability to pro.',channel:'Proko',url:'https://www.youtube.com/@Proko',cg:'linear-gradient(135deg,#22c55e,#a855f7)',ca:'#86efac'},
+  {cat:'language',emoji:'🇪🇸',label:'Spanish',title:'Learn Spanish',desc:'Conversational Spanish fast — grammar, vocab, and culture combined.',channel:'SpanishPod101',url:'https://www.youtube.com/@SpanishPod101',cg:'linear-gradient(135deg,#ef4444,#f59e0b)',ca:'#fca5a5'},
+  {cat:'language',emoji:'🇫🇷',label:'French',title:'Learn French',desc:'French pronunciation, grammar & real conversations from beginner to fluent.',channel:'Learn French with Alexa',url:'https://www.youtube.com/@learnfrenchwithalexa',cg:'linear-gradient(135deg,#3b82f6,#06b6d4)',ca:'#93c5fd'},
+  {cat:'language',emoji:'🇯🇵',label:'Japanese',title:'Learn Japanese',desc:'Hiragana, Katakana, Kanji, grammar — your complete Japanese journey.',channel:'JapanesePod101',url:'https://www.youtube.com/@JapanesePod101',cg:'linear-gradient(135deg,#ef4444,#ff6b9d)',ca:'#fda4af'},
+  {cat:'language',emoji:'🇩🇪',label:'German',title:'Learn German',desc:'German grammar, vocabulary, and conversation practice for all levels.',channel:'Easy German',url:'https://www.youtube.com/@EasyGerman',cg:'linear-gradient(135deg,#f59e0b,#22c55e)',ca:'#fde68a'},
+  {cat:'language',emoji:'🗣️',label:'English',title:'English Fluency',desc:'Master English pronunciation, vocabulary, idioms and speaking confidence.',channel:'English With Lucy',url:'https://www.youtube.com/@EnglishWithLucy',cg:'linear-gradient(135deg,#a855f7,#f97316)',ca:'#d8b4fe'},
+  {cat:'business',emoji:'📈',label:'Finance',title:'Personal Finance & Investing',desc:'Budgeting, stocks, crypto, mutual funds — take control of your money.',channel:'Andrei Jikh',url:'https://www.youtube.com/@AndreiJikh',cg:'linear-gradient(135deg,#22c55e,#f59e0b)',ca:'#6ee7b7'},
+  {cat:'business',emoji:'🧑‍💼',label:'Entrepreneurship',title:'Start Your Business',desc:'Business ideas, marketing, branding, and building your startup from scratch.',channel:'Ali Abdaal',url:'https://www.youtube.com/@aliabdaal',cg:'linear-gradient(135deg,#3b82f6,#a855f7)',ca:'#7dd3fc'},
+  {cat:'business',emoji:'📣',label:'Digital Marketing',title:'Digital Marketing & SEO',desc:'Social media, SEO, ads, email marketing — grow any brand online.',channel:'Neil Patel',url:'https://www.youtube.com/@neilpatel',cg:'linear-gradient(135deg,#f97316,#ef4444)',ca:'#fed7aa'},
+  {cat:'lifestyle',emoji:'🏋️',label:'Fitness',title:'Workout & Strength Training',desc:'Science-based training, calisthenics, and nutrition for peak performance.',channel:'Jeff Nippard',url:'https://www.youtube.com/@JeffNippard',cg:'linear-gradient(135deg,#ef4444,#f97316)',ca:'#fca5a5'},
+  {cat:'lifestyle',emoji:'🧘',label:'Mindset',title:'Mindset & Productivity',desc:'Habits, focus, procrastination fixes, and building a growth mindset.',channel:'Thomas Frank',url:'https://www.youtube.com/@Thomasfrank',cg:'linear-gradient(135deg,#06b6d4,#a855f7)',ca:'#67e8f9'},
+  {cat:'lifestyle',emoji:'🍳',label:'Cooking',title:'Learn to Cook',desc:'Quick, healthy, delicious recipes — from total beginner to home chef.',channel:'Joshua Weissman',url:'https://www.youtube.com/@JoshuaWeissman',cg:'linear-gradient(135deg,#f59e0b,#ef4444)',ca:'#fcd34d'},
+];
+
+/* ══════════════════════════════════════════
+   ACHIEVEMENTS DATA
+══════════════════════════════════════════ */
+const ACHIEVEMENTS=[
+  {id:'first_step',emoji:'👣',name:'First Step',desc:'Complete your first milestone',xp:50,req:(s)=>s.completedStages.length>=1},
+  {id:'halfway',emoji:'🏃',name:'Halfway There',desc:'Complete 6 milestones',xp:100,req:(s)=>s.completedStages.length>=6},
+  {id:'skill_master',emoji:'⚡',name:'Skill Master',desc:'Reach the Advanced level stage',xp:200,req:(s)=>s.completedStages.includes(6)},
+  {id:'project_builder',emoji:'🛠️',name:'Project Builder',desc:'Complete Real-World Projects stage',xp:150,req:(s)=>s.completedStages.includes(7)},
+  {id:'portfolio_star',emoji:'🌟',name:'Portfolio Star',desc:'Build your portfolio',xp:150,req:(s)=>s.completedStages.includes(8)},
+  {id:'intern',emoji:'💼',name:'Intern!',desc:'Complete the Internship stage',xp:200,req:(s)=>s.completedStages.includes(9)},
+  {id:'resume_ready',emoji:'📝',name:'Resume Ready',desc:'Polish your resume',xp:100,req:(s)=>s.completedStages.includes(10)},
+  {id:'interview_ace',emoji:'🎤',name:'Interview Ace',desc:'Complete interview preparation',xp:150,req:(s)=>s.completedStages.includes(11)},
+  {id:'hired',emoji:'🎉',name:'HIRED! 🎉',desc:'Complete the full journey!',xp:500,req:(s)=>s.completedStages.includes(12)},
+  {id:'xp_500',emoji:'💎',name:'XP Collector',desc:'Earn 500 XP',xp:0,req:(s)=>s.xp>=500},
+  {id:'xp_1000',emoji:'🏆',name:'XP Champion',desc:'Earn 1000 XP',xp:0,req:(s)=>s.xp>=1000},
+  {id:'dedicated',emoji:'🔥',name:'Dedicated',desc:'3-day learning streak',xp:75,req:(s)=>s.streak>=3},
+];
+
+/* ══════════════════════════════════════════
+   ONBOARDING
+══════════════════════════════════════════ */
+let obStep=0;
+let selLevelIdx=null;
+let selStreamVal=null;
+let selIntVal=null;
+
+document.getElementById('obName').addEventListener('input',function(){
+  document.getElementById('btn0').disabled=!this.value.trim();
+});
+
+function setObDots(step){
+  for(let i=0;i<4;i++) document.getElementById('d'+i).classList.toggle('active',i===step);
+}
+function obNext(from){
+  document.getElementById('obs'+from).classList.remove('active');
+  obStep=from+1;
+  document.getElementById('obs'+obStep).classList.add('active');
+  setObDots(obStep);
+}
+function selLevel(btn,idx){
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  selLevelIdx=idx;
+  document.getElementById('btn1').disabled=false;
+}
+function selStream(btn,val){
+  document.querySelectorAll('#streamGrid .lv-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  selStreamVal=val;
+  document.getElementById('btn2').disabled=false;
+}
+function selInt(btn,val){
+  document.querySelectorAll('.int-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  selIntVal=val;
+  document.getElementById('btn3').disabled=false;
+}
+function finishOnboard(){
+  S.name=document.getElementById('obName').value.trim()||'Student';
+  S.educationLevel=selLevelIdx!==null?selLevelIdx:0;
+  S.stream=selStreamVal||'Science / Engineering';
+  S.careerInterest=selIntVal||'coding';
+  S.onboarded=true;
+  // Auto-complete stages based on education level
+  autoCompleteStages();
+  saveState();
+  document.getElementById('obOverlay').style.display='none';
+  initApp();
+}
+
+function autoCompleteStages(){
+  ALL_STAGES.forEach(st=>{
+    if(st.autoBelow>=0 && S.educationLevel>st.autoBelow){
+      if(!S.completedStages.includes(st.id)){
+        S.completedStages.push(st.id);
+        // No XP for auto-completed (already lived through it)
+      }
+    }
+  });
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+const VIEW_TITLES={dashboard:'Dashboard',journey:'My Journey',courses:'Courses',achievements:'Achievements',profile:'Profile'};
+
+function goView(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('topTitle').textContent=VIEW_TITLES[id]||id;
+  if(id==='dashboard') renderDashboard();
+  if(id==='journey') renderJourney();
+  if(id==='achievements') renderAchievements();
+  if(id==='profile') renderProfile();
+  closeSidebar();
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function closeSidebar(){
+  if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('open');
+}
+
+/* ══════════════════════════════════════════
+   SIDEBAR STATE
+══════════════════════════════════════════ */
+function updateSidebar(){
+  document.getElementById('sbName').textContent=S.name||'Student';
+  document.getElementById('sbLvl').textContent=S.educationLevel!==null?EDU_LEVELS[S.educationLevel]:'Not set';
+  document.getElementById('sbXp').textContent=(S.xp||0)+' XP';
+  const done=S.completedStages.length;
+  document.getElementById('stageBadge').textContent=done;
+}
+
+/* ══════════════════════════════════════════
+   DASHBOARD RENDER
+══════════════════════════════════════════ */
+function renderDashboard(){
+  updateSidebar();
+  document.getElementById('greetName').textContent=S.name||'Student';
+  document.getElementById('greetSub').textContent=
+    S.careerInterest?`Career goal: ${INT_LABELS[S.careerInterest]} | Level: ${S.educationLevel!==null?EDU_LEVELS[S.educationLevel]:'Not set'}`
+    :'Complete your profile to get personalised recommendations!';
+  document.getElementById('dXp').textContent=S.xp||0;
+  document.getElementById('dStreak').textContent=S.streak||0;
+  document.getElementById('dLevel').textContent=S.educationLevel!==null?EDU_LEVELS[S.educationLevel].split(' ').slice(1).join(' '):'—';
+  document.getElementById('dGoal').textContent=S.careerInterest?INT_LABELS[S.careerInterest].split(' ')[0]+' '+(INT_LABELS[S.careerInterest].split(' ')[1]||''):'—';
+
+  const done=S.completedStages.length;
+  const total=ALL_STAGES.length;
+  document.getElementById('dDone').textContent=done;
+
+  // Current stage
+  const nextStage=ALL_STAGES.find(s=>!S.completedStages.includes(s.id));
+  document.getElementById('dCurrent').textContent=nextStage?nextStage.emoji:'🎉';
+
+  // Ring
+  const pct=Math.round((done/total)*100);
+  const circ=251.2;
+  document.getElementById('ringFill').style.strokeDashoffset=circ-(circ*pct/100);
+  document.getElementById('ringPct').textContent=pct+'%';
+  document.getElementById('jPct').textContent=pct+'%';
+
+  // Milestone list (show last 3 done + next 2)
+  const doneStages=ALL_STAGES.filter(s=>S.completedStages.includes(s.id)).slice(-3);
+  const upcoming=ALL_STAGES.filter(s=>!S.completedStages.includes(s.id)).slice(0,2);
+  const ml=document.getElementById('msList');
+  ml.innerHTML='';
+  doneStages.forEach(s=>{
+    ml.innerHTML+=`<div class="ms-item"><div class="ms-dot done"></div><div class="ms-lbl done">${s.emoji} ${s.title}</div><div class="ms-xp">+${s.xp}xp</div></div>`;
+  });
+  if(upcoming[0]) ml.innerHTML+=`<div class="ms-item"><div class="ms-dot next"></div><div class="ms-lbl">${upcoming[0].emoji} ${upcoming[0].title}</div><div class="ms-xp">+${upcoming[0].xp}xp</div></div>`;
+  if(upcoming[1]) ml.innerHTML+=`<div class="ms-item"><div class="ms-dot lock"></div><div class="ms-lbl">${upcoming[1].emoji} ${upcoming[1].title}</div><div class="ms-xp">+${upcoming[1].xp}xp</div></div>`;
+
+  // Readiness bars
+  const skillStagesDone=[3,4,5,6].filter(i=>S.completedStages.includes(i)).length/4;
+  const projDone=[7,8].filter(i=>S.completedStages.includes(i)).length/2;
+  const intDone=[11].filter(i=>S.completedStages.includes(i)).length;
+  const portDone=[8,9].filter(i=>S.completedStages.includes(i)).length/2;
+  const sp=v=>Math.round(v*100)+'%';
+  ['Skills','Proj','Int','Port'].forEach((k,i)=>{
+    const vs=[skillStagesDone,projDone,intDone,portDone];
+    document.getElementById('r'+k).textContent=sp(vs[i]);
+    document.getElementById('rb'+k).style.width=sp(vs[i]);
+  });
+  const overall=Math.round((skillStagesDone+projDone+intDone+portDone)/4*100);
+  document.getElementById('readyTip').textContent=
+    overall>=80?'🎉 You\'re job-ready! Start applying now!'
+    :overall>=50?'💪 Great progress! Complete more stages to get hired faster.'
+    :'🌱 Keep learning! Complete skill stages to boost your readiness.';
+
+  // Upcoming milestones
+  const upList=document.getElementById('upcomingList');
+  const ups=ALL_STAGES.filter(s=>!S.completedStages.includes(s.id)).slice(0,4);
+  upList.innerHTML=ups.length?ups.map(s=>`
+    <div class="up-item" onclick="goView('journey',document.querySelector('[onclick*=journey]'))">
+      <div class="u-ico">${s.emoji}</div>
+      <div><div class="u-t">${s.title}</div><div class="u-d">${s.desc.slice(0,60)}...</div></div>
+      <div class="u-xp">+${s.xp} XP</div>
+    </div>`).join(''):'<div style="color:var(--muted);text-align:center;padding:1rem">🎉 All stages complete! You\'re amazing!</div>';
+}
+
+/* ══════════════════════════════════════════
+   JOURNEY RENDER
+══════════════════════════════════════════ */
+let expandedStage=null;
+function renderJourney(){
+  document.getElementById('jTitle').textContent=(S.name?S.name+"'s":'Your')+' Career Journey 🏔️';
+  document.getElementById('jSub').textContent=S.careerInterest?
+    `Goal: ${INT_LABELS[S.careerInterest]} | ${S.completedStages.length}/${ALL_STAGES.length} stages complete`:
+    'Select your career interest in Profile to personalise!';
+  const pct=Math.round((S.completedStages.length/ALL_STAGES.length)*100);
+  document.getElementById('jPct').textContent=pct+'%';
+
+  const tl=document.getElementById('timeline');
+  tl.innerHTML='';
+  const colors=['#a855f7','#3b82f6','#06b6d4','#22c55e','#f59e0b','#f97316','#ef4444','#ff6b9d','#a855f7','#06b6d4','#22c55e','#f59e0b','#ff6b9d'];
+  const done=ALL_STAGES.filter(s=>S.completedStages.includes(s.id));
+  const nextIdx=ALL_STAGES.findIndex(s=>!S.completedStages.includes(s.id));
+
+  ALL_STAGES.forEach((stage,i)=>{
+    const isDone=S.completedStages.includes(stage.id);
+    const isNext=i===nextIdx;
+    // A stage is locked if it comes after the next stage
+    const isLocked=!isDone && !isNext && i>nextIdx;
+    const color=colors[i%colors.length];
+
+    let stStatus,tcClass,dotClass;
+    if(isDone){ stStatus='<span class="t-status ts-dn">✅ Done</span>'; tcClass='dn'; dotClass='done'; }
+    else if(isNext){ stStatus='<span class="t-status ts-ac">▶ Next Up</span>'; tcClass='ac'; dotClass='active'; }
+    else if(isLocked){ stStatus='<span class="t-status ts-lk">🔒 Locked</span>'; tcClass='lk'; dotClass='locked'; }
+    else{ stStatus='<span class="t-status ts-nx">⏳ Upcoming</span>'; tcClass=''; dotClass=''; }
+
+    // Resources
+    const res=getResources(stage,S.careerInterest);
+    const resHtml=res.map(r=>`
+      <div class="res-item">
+        <div class="ri-left"><div class="ri-name">${r.n}</div><div class="ri-ch">📺 ${r.ch}</div></div>
+        <a href="${r.url}" target="_blank" class="yt-btn">▶ Watch</a>
+      </div>`).join('');
+
+    const delay=i*0.06;
+    tl.innerHTML+=`
+    <div class="t-stage" style="animation-delay:${delay}s">
+      <div class="t-dot ${dotClass}" style="background:linear-gradient(135deg,${color},${colors[(i+1)%colors.length]})"
+           onclick="toggleExpand(${stage.id})">${stage.emoji}</div>
+      <div class="t-card ${tcClass}" onclick="toggleExpand(${stage.id})">
+        <div class="t-top">
+          <span class="t-num">Stage ${i+1} of ${ALL_STAGES.length}</span>
+          ${stStatus}
+        </div>
+        <div class="t-title">${stage.emoji} ${stage.title}</div>
+        <div class="t-desc">${stage.desc}</div>
+        <div class="t-tags">${stage.tags.map(t=>`<span class="t-tag">${t}</span>`).join('')}</div>
+        <div class="t-actions">
+          ${res[0]?`<a href="${res[0].url}" target="_blank" class="yt-btn">▶ Watch Now</a>`:''}
+          ${!isDone&&!isLocked?`<button class="done-btn" onclick="event.stopPropagation();completeStage(${stage.id},${stage.xp})">✅ Mark Complete</button>`:''}
+          ${isDone&&stage.id===12?'':''}
+          <button class="skip-btn" onclick="event.stopPropagation();toggleExpand(${stage.id})">📖 ${expandedStage===stage.id?'Less':'More'}</button>
+        </div>
+        <div class="res-wrap ${expandedStage===stage.id?'open':''}" id="res-${stage.id}">
+          <div style="font-size:.78rem;font-weight:700;margin-bottom:.5rem;color:var(--muted)">📺 Recommended Resources</div>
+          ${resHtml}
+        </div>
+      </div>
+    </div>`;
+  });
+}
+
+function toggleExpand(id){
+  expandedStage=expandedStage===id?null:id;
+  renderJourney();
+}
+
+function getResources(stage,interest){
+  const res=stage.resources;
+  if(!res) return [];
+  if(interest&&res[interest]) return res[interest];
+  if(res.default) return res.default;
+  return Object.values(res)[0]||[];
+}
+
+function completeStage(stageId,xpVal){
+  if(S.completedStages.includes(stageId)) return;
+  S.completedStages.push(stageId);
+  S.xp=(S.xp||0)+xpVal;
+  S.streak=(S.streak||0)+1;
+  saveState();
+  showToast(`+${xpVal} XP! Stage completed! 🎉`);
+  updateSidebar();
+  renderJourney();
+  if(stageId===12) showToast('🎉🎉 FIRST JOB ACHIEVED! You are INCREDIBLE!');
+}
+
+/* ══════════════════════════════════════════
+   PATH TABS
+══════════════════════════════════════════ */
+function switchPath(path,btn){
+  ['main','internship','freelance'].forEach(p=>{
+    document.getElementById(p+'Path').style.display=p===path?'block':'none';
+  });
+  document.querySelectorAll('.path-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ══════════════════════════════════════════
+   COURSES (preserved logic)
+══════════════════════════════════════════ */
+let cmUrl='';
+function renderCourses(filter){
+  const grid=document.getElementById('coursesGrid');
+  grid.innerHTML='';
+  const list=filter==='all'?COURSES:COURSES.filter(c=>c.cat===filter);
+  list.forEach((c,i)=>{
+    const card=document.createElement('div');
+    card.className='course-card';
+    card.style.cssText=`--cg:${c.cg};--ca:${c.ca};animation:slideIn .4s ease ${i*.05}s both`;
+    card.innerHTML=`
+      <span class="cc-emoji">${c.emoji}</span>
+      <div class="cc-label">${c.label}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <div class="cc-channel"><span class="yt-sm">▶ YT</span>${c.channel}</div>
+      <div class="cc-btn">🔗 Open Channel →</div>`;
+    card.onclick=()=>openCM(c);
+    grid.appendChild(card);
+  });
+}
+function filterCards(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCourses(cat);
+}
+function openCM(c){
+  document.getElementById('cmEm').textContent=c.emoji;
+  document.getElementById('cmTitle').textContent=c.title;
+  document.getElementById('cmDesc').textContent=`Best YouTube channel: "${c.channel}". Click below to open!`;
+  cmUrl=c.url;
+  document.getElementById('cmOverlay').classList.add('show');
+}
+function openYT(){ window.open(cmUrl,'_blank'); closeCM(); }
+function closeCM(){ document.getElementById('cmOverlay').classList.remove('show'); }
+document.getElementById('cmOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('cmOverlay'))closeCM();});
+
+/* ══════════════════════════════════════════
+   ACHIEVEMENTS
+══════════════════════════════════════════ */
+function renderAchievements(){
+  const grid=document.getElementById('achGrid');
+  grid.innerHTML='';
+  ACHIEVEMENTS.forEach(a=>{
+    const unlocked=a.req(S);
+    grid.innerHTML+=`
+    <div class="ach-card ${unlocked?'':'lock'}">
+      <div class="ach-em">${a.emoji}</div>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>
+      ${a.xp>0?`<div class="ach-xp">+${a.xp} XP</div>`:''}
+      ${unlocked?'<div style="font-size:.7rem;color:var(--green);margin-top:.4rem;font-weight:700">✅ Unlocked!</div>':'<div style="font-size:.7rem;color:var(--muted);margin-top:.4rem">🔒 Locked</div>'}
+    </div>`;
+  });
+}
+
+/* ══════════════════════════════════════════
+   PROFILE
+══════════════════════════════════════════ */
+function renderProfile(){
+  document.getElementById('pAv').textContent=S.careerInterest?INT_LABELS[S.careerInterest].split(' ')[0]:'🎓';
+  document.getElementById('pAvName').textContent=S.name||'Student';
+  document.getElementById('pAvSub').textContent=S.educationLevel!==null?EDU_LEVELS[S.educationLevel]:'Not set';
+  document.getElementById('pName').value=S.name||'';
+  if(S.educationLevel!==null) document.getElementById('pLevel').value=S.educationLevel;
+  if(S.stream) document.getElementById('pStream').value=S.stream;
+  if(S.careerInterest) document.getElementById('pInterest').value=S.careerInterest;
+}
+function saveProfile(){
+  S.name=document.getElementById('pName').value.trim()||S.name;
+  const newLevel=parseInt(document.getElementById('pLevel').value);
+  if(newLevel!==S.educationLevel){
+    S.educationLevel=newLevel;
+    // Recompute auto-completes
+    autoCompleteStages();
+  }
+  S.stream=document.getElementById('pStream').value;
+  S.careerInterest=document.getElementById('pInterest').value;
+  saveState();
+  updateSidebar();
+  renderProfile();
+  showToast('Profile saved! 🎉');
+}
+function resetAll(){
+  if(!confirm('Reset all your progress? This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+let toastTimer=null;
+function showToast(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toast').classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>document.getElementById('toast').classList.remove('show'),3200);
+}
+
+/* ══════════════════════════════════════════
+   PARTICLES
+══════════════════════════════════════════ */
+(function spawnParticles(){
+  const pc=document.getElementById('particles');
+  const cols=['#a855f7','#3b82f6','#06b6d4','#22c55e','#f59e0b','#ff6b9d'];
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const sz=Math.random()*55+15;
+    p.style.cssText=`width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*15}s;`;
+    pc.appendChild(p);
+  }
+})();
+
+/* ══════════════════════════════════════════
+   SCROLL PROGRESS
+══════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('prog-bar').style.width=pct+'%';
+},{passive:true});
+
+/* ══════════════════════════════════════════
+   STREAK CHECK
+══════════════════════════════════════════ */
+function checkStreak(){
+  const today=new Date().toDateString();
+  if(S.lastLogin!==today){ S.lastLogin=today; saveState(); }
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+function initApp(){
+  checkStreak();
+  updateSidebar();
+  renderCourses('all');
+  renderDashboard();
+}
+
+// Boot
+if(S.onboarded){
+  document.getElementById('obOverlay').style.display='none';
+  initApp();
+} else {
+  // Show onboarding
+  document.getElementById('obOverlay').style.display='flex';
+}
+</script>
+</body>
+</html>
